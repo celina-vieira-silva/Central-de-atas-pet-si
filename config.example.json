@@ -1,0 +1,37 @@
+{
+  "groupName": "Programa de Educação Tutorial — Sistemas de Informação (PET-SI)",
+  "institution": "UNIVERSIDADE FEDERAL DE UBERLÂNDIA • FACOM",
+  "tutorName": "[Nome do(a) Tutor(a)]",
+  "authorName": "[Seu Nome]",
+  "members": [
+    "Integrante Exemplo A",
+    "Integrante Exemplo B",
+    "Integrante Exemplo C"
+  ],
+  "glossary": [
+    "PPPs: Plantões Pedagógicos / Avaliações do PET",
+    "WTDCC / TechWeek: Eventos acadêmicos da FACOM/UFU",
+    "SIEX / Certifica UFU / PROEXC: Sistemas e pró-reitoria de extensão e emissão de certificados da UFU",
+    "DACOMP: Diretório Acadêmico da Computação",
+    "FAU: Fundação de Apoio Universitário",
+    "CLAA: Comitê Local de Acompanhamento e Avaliação",
+    "Wolf Wallet: Carteira virtual web do caixinha do PET-SI",
+    "UberHub / TechKids / CinePET / Multicom / PETCast / Red Hat Academy / Congado: Projetos e ações do PET-SI"
+  ],
+  "drive": {
+    "rootFolderId": "",
+    "inputFolderId": "",
+    "outputFolderId": "",
+    "inputFolderName": "Áudios",
+    "outputFolderName": "Atas Prontas",
+    "renameInputFiles": true
+  },
+  "pdf": {
+    "showInstitutionalHeader": true,
+    "defaultYear": "2026"
+  },
+  "ai": {
+    "geminiApiKey": "",
+    "model": "gemini-3.8-flash"
+  }
+}
