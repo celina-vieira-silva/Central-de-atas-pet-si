@@ -1,0 +1,24 @@
+{
+  "name": "Central de Atas",
+  "short_name": "Central de Atas",
+  "description": "Sistema de gravação, revisão em folha A4 e sincronização automática de atas do PET-SI UFU com Google Drive.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0E26",
+  "theme_color": "#12163A",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/assets/logo_pet.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/logo_pet.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

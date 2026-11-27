@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12163A">
+  <title>Central de Atas</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo_pet.svg">
+  <link rel="apple-touch-icon" href="/assets/logo_pet.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Container de Notificações Toast -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- =========================================================================
+       TELA 1: CAPA / BOAS-VINDAS (A2-1 MIDNIGHT CLEAN)
+       ========================================================================= -->
+  <div id="screen-cover" class="screen active">
+    <header class="cover-topnav">
+      <div class="cover-brand">
+        <img src="/assets/logo_pet.png" alt="Logo PET-SI UFU">
+        <span>CENTRAL DE ATAS</span>
+      </div>
+      <div class="cover-badges">
+        <div id="coverDriveBadge" class="pill-status">
+          <span class="dot-status dot-green"></span>
+          <span>Google Drive: Verificando...</span>
+        </div>
+        <div id="coverAiBadge" class="pill-status">
+          <span class="dot-status dot-lilac"></span>
+          <span>Motor IA: Gemini 3.8 Flash</span>
+        </div>
+        <button id="installPwaBtn" class="pill-status pill-btn" title="Instalar como Aplicativo pelo Google Chrome">
+          💻 App PWA Pronto
+        </button>
+      </div>
+    </header>
+
+    <main class="cover-hero">
+      <div class="logo-showcase">
+        <img src="/assets/logo_pet.png" alt="Logo Oficial PET-SI">
+      </div>
+      <div class="tag-inst">UNIVERSIDADE FEDERAL DE UBERLÂNDIA • FACOM</div>
+      <h1 class="hero-title">CENTRAL DE <span class="hero-highlight">ATAS</span>_</h1>
+      <p class="hero-desc">
+        Grave a reunião direto pelo navegador ou sincronize a pasta de áudios do Google Drive.
+        Revise o rascunho livremente na folha A4 e publique o PDF oficial padronizado.
+      </p>
+
+      <div class="cta-row">
+        <button id="goToStudioBtn" class="btn-solid-lilac btn-lg">
+          ▶ Iniciar Estúdio de Atas
+        </button>
+        <button id="goToConfigFromCoverBtn" class="btn-solid-dark btn-lg">
+          ⚙ Configurar Google Drive &amp; Pastas
+        </button>
+      </div>
+
+      <div class="cover-cards-row">
+        <div class="feature-card">
+          <div class="fc-head">
+            <span>🎙️ 1. Gravação ou Drive Sync</span>
+            <span class="fc-badge">Entrada</span>
+          </div>
+          <p class="fc-text">Grave o áudio na hora sem gravador externo ou puxe automaticamente os arquivos novos da pasta "Áudios" no Drive.</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-head">
+            <span>📝 2. Mini Editor A4 Livre</span>
+            <span class="fc-badge">Revisão</span>
+          </div>
+          <p class="fc-text">A IA monta o rascunho filtrado e você edita como quiser: marca-texto, adição/remoção de petianos e ordem A-Z.</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-head">
+            <span>☁️ 3. PDF Oficial &amp; Padronização</span>
+            <span class="fc-badge">Saída</span>
+          </div>
+          <p class="fc-text">Gera o PDF com Cabeçalho UFU/PET-SI, salva em "Atas Prontas" (ou baixa local/avulsa) e renomeia o áudio original.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="cover-footer">
+      <span>Programa de Educação Tutorial — Sistemas de Informação (PET-SI UFU)</span>
+      <span>Modo Pessoal • Armazenamento Local + Google Drive OAuth2</span>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       TELA 2: ESTÚDIO PRINCIPAL DE 3 COLUNAS (A2-1 MIDNIGHT CLEAN)
+       ========================================================================= -->
+  <div id="screen-studio" class="screen">
+    <!-- BARRA SUPERIOR COM LOGO + GRAVADOR DE REUNIÃO INTEGRADO -->
+    <header class="studio-topbar">
+      <div class="brand-group">
+        <button id="backToCoverBtn" class="btn-icon-nav" title="Voltar para a Capa">⌂</button>
+        <img src="/assets/logo_pet.png" alt="Logo PET-SI" class="topbar-logo">
+        <div class="brand-title">
+          <span>CENTRAL DE</span>
+          <span class="brand-highlight">ATAS</span>
+        </div>
+      </div>
+
+      <!-- Gravador de Áudio Nativo -->
+      <div class="recorder-bar">
+        <span id="recTimer" class="rec-timer">00:00:00</span>
+        <div id="waveformContainer" class="waveform">
+          <span class="wave-bar" style="height:10px"></span>
+          <span class="wave-bar" style="height:18px"></span>
+          <span class="wave-bar" style="height:12px"></span>
+          <span class="wave-bar" style="height:24px"></span>
+          <span class="wave-bar" style="height:15px"></span>
+          <span class="wave-bar" style="height:22px"></span>
+          <span class="wave-bar" style="height:9px"></span>
+          <span class="wave-bar" style="height:25px"></span>
+          <span class="wave-bar" style="height:19px"></span>
+          <span class="wave-bar" style="height:14px"></span>
+          <span class="wave-bar" style="height:23px"></span>
+          <span class="wave-bar" style="height:11px"></span>
+          <span class="wave-bar" style="height:20px"></span>
+          <span class="wave-bar" style="height:16px"></span>
+          <span class="wave-bar" style="height:12px"></span>
+          <span class="wave-bar" style="height:18px"></span>
+        </div>
+        <div class="top-actions">
+          <button id="recToggleBtn" class="btn-top btn-rec">
+            <span id="recDot" class="rec-dot"></span>
+            <span id="recToggleText">Gravar Reunião</span>
+          </button>
+          <button id="recPauseBtn" class="btn-top btn-outline-top" disabled>Pausar</button>
+          <button id="recSaveOriginalBtn" class="btn-top btn-solid-lilac-sm" disabled>Salvar Áudio Original</button>
+        </div>
+      </div>
+
+      <div class="studio-top-right">
+        <button id="runAiDraftBtn" class="btn-top btn-solid-lilac-sm" title="Transcrever áudio anexado e montar rascunho da ata com a IA">
+          ✨ Gerar Rascunho IA
+        </button>
+        <button id="openConfigFromStudioBtn" class="btn-top btn-outline-top" title="Abrir Configurações do Google Drive e IA">
+          ⚙ Configurações
+        </button>
+      </div>
+    </header>
+
+    <!-- WORKSTATION 3 COLUNAS -->
+    <main class="workstation-grid">
+      <!-- COLUNA 1: GOOGLE DRIVE SYNC & ENTRADA -->
+      <aside class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Google Drive Sync</span>
+          <div class="panel-header-actions">
+            <span id="studioDriveStatusTag" class="status-tag tag-green">● Conectado</span>
+            <button id="refreshDriveQueueBtn" class="btn-mini" title="Atualizar fila do Google Drive">🔄</button>
+          </div>
+        </div>
+
+        <div class="folder-box active" id="openConfigFolderIn" title="Clique para alterar a pasta de entrada">
+          <span>📁 Pasta Origem: <strong id="lblInputFolder">Áudios</strong></span>
+          <span id="lblInputCount">0 itens</span>
+        </div>
+        <div class="folder-box" id="openConfigFolderOut" title="Clique para alterar a pasta de destino">
+          <span>📁 Pasta Destino: <strong id="lblOutputFolder">Atas Prontas</strong></span>
+          <span id="lblOutputCount">PDFs</span>
+        </div>
+
+        <!-- Upload Avulso do Computador -->
+        <input type="file" id="localFileInput" multiple accept=".m4a,.mp3,.wav,.ogg,.webm,.pdf,.txt,.md" hidden>
+        <button id="uploadLocalFileBtn" class="btn-upload-local">
+          📂 + Enviar Áudio / PDF Avulso do PC
+        </button>
+
+        <div id="attachedFilesBanner" class="attached-banner hidden"></div>
+
+        <div class="section-label">Fila Cronológica de Arquivos</div>
+        <div id="driveQueueList" class="queue-list">
+          <div class="empty-queue">Escaneando pasta de entrada do Drive...</div>
+        </div>
+      </aside>
+
+      <!-- COLUNA 2: MINI EDITOR DE TEXTO LIVRE (FOLHA A4 COM CABEÇALHO INSTITUCIONAL) -->
+      <section class="panel editor-panel">
+        <!-- Barra de Ferramentas do Mini Editor -->
+        <div class="editor-toolbar">
+          <div class="tool-group">
+            <select id="editorFontSelect" class="tool-select" title="Fonte do documento">
+              <option value="Nunito Sans">Nunito Sans</option>
+              <option value="Inter">Inter</option>
+              <option value="Arial">Arial</option>
+            </select>
+            <button type="button" class="tool-btn" data-cmd="formatBlock" data-val="H2" title="Subtítulo de Seção">H1</button>
+            <button type="button" class="tool-btn" data-cmd="formatBlock" data-val="H3" title="Subtópico de Pauta">H2</button>
+            <button type="button" class="tool-btn" data-cmd="bold" title="Negrito (Ctrl+B)"><b>B</b></button>
+            <button type="button" class="tool-btn" data-cmd="italic" title="Itálico (Ctrl+I)"><i>I</i></button>
+            <button type="button" class="tool-btn" data-cmd="underline" title="Sublinhado (Ctrl+U)"><u>U</u></button>
+            <button type="button" class="tool-btn" data-cmd="insertUnorderedList" title="Adicionar/Remover Lista">• Lista</button>
+          </div>
+
+          <div class="tool-group">
+            <span class="tool-label">Realçar:</span>
+            <button type="button" class="hl-swatch" data-hl="#FEF08A" style="background:#FEF08A" title="Marca-texto Amarelo"></button>
+            <button type="button" class="hl-swatch" data-hl="#E0E7FF" style="background:#E0E7FF" title="Marca-texto Lilás PET-SI"></button>
+            <button type="button" class="hl-swatch" data-hl="#BBF7D0" style="background:#BBF7D0" title="Marca-texto Verde"></button>
+            <button type="button" id="clearHighlightBtn" class="tool-btn" title="Limpar marca-texto do trecho selecionado">✕</button>
+            <button type="button" id="toolbarViewTranscriptBtn" class="tool-btn" title="Ver o texto completo transcrito do áudio pelo Agente 1">👁️ Transcrição</button>
+            <button type="button" id="toolbarInsertMemberBtn" class="tool-btn active">+ Inserir Tarefa</button>
+            <button type="button" id="toolbarSortAzBtn" class="tool-btn" title="Ordenar tarefas da Seção 2 em ordem alfabética (A-Z)">⇅ Ordenar A-Z</button>
+          </div>
+        </div>
+
+        <!-- Banner de Status / Conclusão da IA acima da folha A4 -->
+        <div id="aiStatusBanner" class="ai-status-banner hidden">
+          <div class="ai-banner-text">
+            <span id="aiStatusBannerIcon">✅</span>
+            <span id="aiStatusBannerMsg">Transcrição concluída com sucesso!</span>
+          </div>
+          <div class="ai-banner-actions">
+            <button type="button" id="aiBannerViewTranscriptBtn" class="btn-outline-top btn-xs hidden">👁️ Ver Transcrição do Áudio</button>
+            <button type="button" id="aiBannerActionBtn" class="btn-solid-lilac-xs hidden">✨ Transcrever Agora com IA</button>
+            <button type="button" id="aiBannerCloseBtn" class="btn-ghost-xs">✕</button>
+          </div>
+        </div>
+
+        <!-- Palco da Folha A4 -->
+        <div class="a4-container">
+          <!-- Overlay Visual de Carregamento / Transcrição da IA -->
+          <div id="aiLoadingOverlay" class="ai-loading-overlay hidden">
+            <div class="ai-loading-card">
+              <div class="ai-spinner-ring">
+                <img src="/assets/logo_pet.png" alt="Processando" class="ai-spinner-logo">
+              </div>
+              <h3 id="aiLoadingTitle" class="ai-loading-title">🧠 A IA está ouvindo e transcrevendo a reunião...</h3>
+              <p id="aiLoadingStage" class="ai-loading-stage">Etapa 1/3: Enviando áudio da reunião para o Google Gemini...</p>
+              <div class="ai-progress-track">
+                <div id="aiProgressBar" class="ai-progress-fill"></div>
+              </div>
+              <div class="ai-loading-footer">
+                <span id="aiLoadingTimer" class="ai-loading-timer">Tempo decorrido: 0s</span>
+                <span class="ai-loading-hint">Filtrando conversas paralelas e organizando pautas...</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="a4SheetCard" class="a4-page">
+            <!-- Cabeçalho Institucional Fixo -->
+            <div class="inst-header" contenteditable="false">
+              <img src="/assets/logo_pet.png" alt="Logo Oficial PET-SI">
+              <div>
+                <div id="a4InstTitle" class="inst-uni">UNIVERSIDADE FEDERAL DE UBERLÂNDIA • FACOM</div>
+                <div id="a4GroupTitle" class="inst-sub">Programa de Educação Tutorial — Sistemas de Informação (PET-SI)</div>
+              </div>
+            </div>
+
+            <!-- Corpo Rico Editável Livremente -->
+            <div id="a4RichEditor" class="a4-editable-body" contenteditable="true" spellcheck="true"></div>
+          </div>
+        </div>
+
+        <!-- Rodapé com os 2 Botões Sólidos Finais -->
+        <div class="editor-footer">
+          <button id="exportLocalPdfBtn" class="btn-footer-secondary">
+            ⬇ Exportar PDF Oficial (Local / Avulsa)
+          </button>
+          <button id="publishDrivePdfBtn" class="btn-footer-primary">
+            ☁ Finalizar e Publicar no Google Drive
+          </button>
+        </div>
+      </section>
+
+      <!-- COLUNA 3: PAINEL DA ATA & ENTREGAS (A-Z) -->
+      <aside class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Painel da Ata &amp; Entregas (A-Z)</span>
+        </div>
+
+        <!-- Controle de Número Sequencial e Data -->
+        <div class="meta-inputs-row">
+          <div class="mini-field">
+            <label for="studioSeqInput">Nº Ata (NN)</label>
+            <input type="number" id="studioSeqInput" min="1" max="999" value="1">
+          </div>
+          <div class="mini-field">
+            <label for="studioDateInput">Data da Reunião</label>
+            <input type="text" id="studioDateInput" value="27/07/2026" placeholder="DD/MM/AAAA">
+          </div>
+        </div>
+
+        <!-- Nomenclatura Automática -->
+        <div class="meta-box">
+          <div class="meta-label">PDF Final Padronizado (Atas Prontas):</div>
+          <div id="previewPdfName" class="meta-code">01 - Ata de Reunião (27-07-2026).pdf</div>
+
+          <div class="meta-label">Renomeação do Arquivo Original (Áudios):</div>
+          <div id="previewRawName" class="meta-code">01 - Áudio Reunião (27-07-2026).m4a</div>
+        </div>
+
+        <!-- Inserção Rápida de Entrega de Petiano -->
+        <div id="quickMemberPrompt" class="quick-member-box hidden">
+          <div class="meta-label">Adicionar Entrega para <strong id="selectedMemberLabel">Petiano</strong>:</div>
+          <input type="text" id="quickMemberTaskInput" placeholder="Descreva a entrega cobrada...">
+          <div class="quick-member-actions">
+            <button id="confirmMemberTaskBtn" class="btn-solid-lilac-xs">Inserir em Ordem A-Z</button>
+            <button id="cancelMemberTaskBtn" class="btn-ghost-xs">Cancelar</button>
+          </div>
+        </div>
+
+        <div class="section-label">Petianos (Clique para Inserir na Ata)</div>
+        <div id="membersChipsContainer" class="chips-wrap"></div>
+
+        <div class="meta-box mode-box">
+          <div class="meta-label">Modo de Operação</div>
+          <div class="mode-list">
+            • Sincronizado com Google Drive<br>
+            • Exportação Local / Avulsa ativa<br>
+            • Cabeçalho Institucional UFU/PET-SI
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       TELA 3: CONEXÃO GOOGLE DRIVE, PASTAS & CHAVE DA IA (GEMINI)
+       ========================================================================= -->
+  <div id="screen-config" class="screen">
+    <div class="config-wrapper">
+      <div class="config-window">
+        <div class="win-header">
+          <div class="win-title">
+            <img src="/assets/logo_pet.png" alt="Logo PET-SI">
+            <div>
+              <h2>Conexão Google Drive, Pastas &amp; Chave da IA (Gemini)</h2>
+              <p>Escolha de onde o sistema puxa os áudios novos e onde ele salva os PDFs das atas prontas</p>
+            </div>
+          </div>
+          <button id="closeConfigBtn" class="btn-back">← Voltar para o Estúdio</button>
+        </div>
+
+        <div class="win-body">
+          <!-- Lado Esquerdo: Conta Google + Chave Gemini API + Membros -->
+          <div class="col-card">
+            <div class="step-title">
+              <span>1. Conta do Google Drive Conectada</span>
+              <span>OAuth 2.0</span>
+            </div>
+
+            <div class="account-box">
+              <div class="acc-left">
+                <div class="acc-avatar">P</div>
+                <div>
+                  <div class="acc-name">Conta Google vinculada ao Drive</div>
+                  <div id="cfgDriveStatusSub" class="acc-email">Permissão de leitura e escrita nas pastas de Atas</div>
+                </div>
+              </div>
+              <span id="cfgDriveBadge" class="badge-oauth">● Autenticado</span>
+            </div>
+
+            <div class="step-title">
+              <span>2. Chave da API de Inteligência Artificial (Gemini)</span>
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="link-small">Gerar chave gratuita ↗</a>
+            </div>
+
+            <div class="field-group">
+              <label for="cfgGeminiKeyInput">Chave do Google AI Studio (GEMINI_API_KEY):</label>
+              <input type="password" id="cfgGeminiKeyInput" class="cfg-input" placeholder="Cole aqui sua chave AIzaSy...">
+            </div>
+
+            <div class="field-group">
+              <label for="cfgGeminiModelSelect">Modelo de Transcrição de Áudio &amp; Estruturação:</label>
+              <select id="cfgGeminiModelSelect" class="cfg-input">
+                <option value="gemini-3-flash-preview">gemini-3-flash-preview (Recomendado • Alta Precisão em Áudios Longos)</option>
+                <option value="gemini-3.8-flash">gemini-3.8-flash (Multimodal: Áudio .m4a/.mp3 + PDF)</option>
+                <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="cfgMembersInput">Integrantes do Grupo (Separados por vírgula ou 1 por linha):</label>
+              <textarea id="cfgMembersInput" rows="4" class="cfg-input" placeholder="Integrante A, Integrante B, Integrante C..."></textarea>
+            </div>
+          </div>
+
+          <!-- Lado Direito: Seletor Visual de Pastas do Drive -->
+          <div class="col-card">
+            <div class="step-title">
+              <span>3. Seletor de Pastas do Google Drive</span>
+              <button id="autoDetectFoldersBtn" class="btn-link-action">🔍 Auto-Detectar Pastas</button>
+            </div>
+
+            <div class="folder-browser">
+              <div class="breadcrumb">☁ Meu Drive ▸ 📁 PET ▸ 📁 Atas de Reuniões</div>
+              <div id="visualFoldersList" class="visual-folders-list">
+                <div class="folder-row">Carregando pastas do seu Google Drive...</div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="cfgInputFolderInput">Link ou ID da Pasta de Entrada (Áudios Brutos):</label>
+              <input type="text" id="cfgInputFolderInput" class="cfg-input" placeholder="Cole o link https://drive.google.com/drive/folders/... ou ID">
+            </div>
+
+            <div class="field-group">
+              <label for="cfgOutputFolderInput">Link ou ID da Pasta de Destino (Atas Prontas):</label>
+              <input type="text" id="cfgOutputFolderInput" class="cfg-input" placeholder="Cole o link https://drive.google.com/drive/folders/... ou ID">
+            </div>
+          </div>
+        </div>
+
+        <div class="win-footer">
+          <span class="footer-privacy-note">🔒 Salvo apenas no seu computador (<code>config.local.json</code>) — protegido pelo <code>.gitignore</code> para não subir no GitHub.</span>
+          <button id="saveConfigBtn" class="btn-solid-lilac">💾 Salvar Configurações e Ir para o Estúdio</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: VISUALIZADOR DA TRANSCRIÇÃO BRUTA DO ÁUDIO (AGENTE 1)
+       ========================================================================= -->
+  <div id="transcriptModal" class="transcript-modal hidden">
+    <div class="transcript-window">
+      <div class="win-header">
+        <div class="win-title">
+          <img src="/assets/logo_pet.png" alt="Logo PET-SI">
+          <div>
+            <h2>Transcrição Fiel do Áudio (Gerada pelo Agente 1)</h2>
+            <p id="transcriptModalSub">Arquivo de origem verificado • Você pode revisar o texto que o Agente 2 usou para montar a ata</p>
+          </div>
+        </div>
+        <button id="closeTranscriptModalBtn" class="btn-back">✕ Fechar</button>
+      </div>
+      <div class="transcript-body">
+        <textarea id="transcriptModalTextarea" class="transcript-textarea" placeholder="Nenhuma transcrição gerada ainda para esta sessão. Selecione uma reunião e clique em '✨ Gerar Rascunho IA'."></textarea>
+      </div>
+      <div class="win-footer">
+        <span class="footer-privacy-note">💡 Se quiser alterar algum detalhe na transcrição acima, clique no botão ao lado para o <strong>Agente 2</strong> refazer a Ata em segundos sem reenviar o áudio.</span>
+        <button id="regenerateFromTranscriptBtn" class="btn-solid-lilac">🔄 Refazer Ata com o Agente 2 a partir desta Transcrição</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
