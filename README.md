@@ -1,4 +1,4 @@
-# Central de Atas — PET-SI UFU
+﻿# Central de Atas — PET-SI UFU
 
 [![Status](https://img.shields.io/badge/status-em%20constru%C3%A7%C3%A3o-amber?style=flat-square)](#roadmap-em-construção)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18.0.0-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -129,7 +129,7 @@ Central-de-atas-pet-si/
 ### Execução Local
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/Celina3011/Central-de-atas-pet-si.git
+git clone https://github.com/celina-vieira-silva/Central-de-atas-pet-si.git
 cd Central-de-atas-pet-si
 
 # 2. (Opcional) Crie sua configuração local a partir do modelo

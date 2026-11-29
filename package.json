@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "central-de-atas-pet-si",
   "version": "0.9.0-wip",
   "description": "Aplicação full-stack e PWA para gravação, transcrição em 2 agentes (Gemini API), edição A4 e sincronização de atas com Google Drive.",
@@ -11,9 +11,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Celina3011/Central-de-atas-pet-si.git"
+    "url": "https://github.com/celina-vieira-silva/Central-de-atas-pet-si.git"
   },
-  "author": "Celina3011",
+  "author": "celina-vieira-silva",
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0"
